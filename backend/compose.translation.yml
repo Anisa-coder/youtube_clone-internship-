@@ -1,0 +1,11 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    ports:
+      - "127.0.0.1:5001:5000"
+    environment:
+      LT_HOST: 0.0.0.0
+      LT_LOAD_ONLY: en,hi,bn,es,fr,de,pt,ar,zh,ja
+      LT_DISABLE_WEB_UI: "true"
+      LT_DISABLE_FILES_TRANSLATION: "true"
+    restart: unless-stopped
